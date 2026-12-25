@@ -1,10 +1,10 @@
-# YuTV 1.5.7 海岸夜車
+# YuTV 1.5.8 海岸夜車
 
-[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.7 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.7-source.zip) · [GNU GPL 第 3 版](LICENSE)
+[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.8 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.8-source.zip) · [GNU GPL 第 3 版](LICENSE)
 
-本版加入大城鄉測站觀測。手機投影、診斷、首頁管理與其他 YuTV 設定子頁沿用雙欄介面。Android 系統授權與安裝確認仍由系統顯示。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
+本版在「設定 → 裝置與應用程式」新增一鍵「清除緩存」，可清除 YuTV 本機下載檔與暫存並立即重新整理天氣與行情，保留設定、常用清單與 AirPlay 識別檔。大城鄉測站觀測與雙欄設定介面延續自 1.5.7。Android 系統授權與安裝確認仍由系統顯示。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
 
-## 從 1.5.6 更新
+## 從 1.5.7 更新
 
 開啟「設定 → 檢查並更新」，依照 Android 提示安裝。請使用正式版，不必先解除安裝。預覽版不接收正式更新。
 
