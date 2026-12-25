@@ -1,10 +1,10 @@
-# YuTV 1.5.6 海岸夜車
+# YuTV 1.5.7 海岸夜車
 
-[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.6 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.6-source.zip) · [GNU GPL 第 3 版](LICENSE)
+[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.7 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.7-source.zip) · [GNU GPL 第 3 版](LICENSE)
 
-本版重新設計設定主畫面，BTC 漲跌預設從台灣午夜起算，可保留個人選擇。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
+本版加入大城鄉測站觀測。手機投影、診斷、首頁管理與其他 YuTV 設定子頁沿用雙欄介面。Android 系統授權與安裝確認仍由系統顯示。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
 
-## 從 1.5.5 更新
+## 從 1.5.6 更新
 
 開啟「設定 → 檢查並更新」，依照 Android 提示安裝。請使用正式版，不必先解除安裝。預覽版不接收正式更新。
 
@@ -12,7 +12,7 @@
 
 按遙控器選單鍵或從桌面右上角開啟設定。左側用上下鍵選分類，按右鍵或 OK 進入右側。按左鍵或返回可回上一層。在分類列按返回可關閉設定。
 
-在「設定 → 客廳服務 → 行情看板 → BTC 漲跌基準」選擇模式，按 OK 儲存。首頁的 BTC 報價會顯示目前的基準。BTC / USD 以 Coinbase 的美元報價計算，與其他交易所或 USDT 交易對可能有差異。
+在「設定 → 客廳服務 → 行情看板 → BTC 漲跌基準」選擇模式，按 OK 儲存。首頁省略 BTC 基準文字，既有設定保持不變。BTC / USD 以 Coinbase 的美元報價計算，與其他交易所或 USDT 交易對可能有差異。
 
 | 模式 | 比較基準 |
 | --- | --- |
@@ -40,8 +40,10 @@
 
 ## 大城鄉天氣與市場行情
 
+- 在「設定 → 桌面外觀 → 天氣與七日預報」選擇大城站（鄉公所，C0G740）或三豐站（C0G970）。首頁預設使用大城站的[氣象署逐時觀測](https://opendata.cwa.gov.tw/dataset/observation/O-A0001-001)，顯示站名、時間、溫度、濕度及平均風速。詳情另列風向和最大陣風。風速以 m/s 乘 3.6 換算成 km/h。
+- 測站觀測超過兩小時會切回預報。沒有實測風速時，顯示「暫無實測」。體感溫度、一日高低溫、降雨機率與未來天氣均為預報。
 - 優先使用[中央氣象署開放資料](https://opendata.cwa.gov.tw/dist/opendata-swagger.html) F-D0047-017 和 F-D0047-019，限定彰化縣大城鄉。顯示對應時段的預報，當日資料以預報時段開始日彙整。七日預報從明天起算，按上鍵、左右選日期，再按 OK 查看詳情和來源。
-- [每小時排程](.github/workflows/dacheng.yml)以 GitHub Actions Secret 取得預報，只公開[大城鄉資料](https://raw.githubusercontent.com/Yu817/YuTV/weather/dacheng.json)。首頁標示的氣象署時間是快取產生時間。電視約每半小時更新。[Open-Meteo](https://open-meteo.com/) 補充日出日落、缺少的日期或降雨機率。快取讀取失敗或超過 12 小時，改用 Open-Meteo 固定座標預報。可在桌面外觀關閉。未使用 GPS。
+- [每小時排程](.github/workflows/dacheng.yml)以 GitHub Actions Secret 取得預報，只公開[大城鄉資料](https://raw.githubusercontent.com/Yu817/YuTV/weather/dacheng.json)。首頁測站時間是觀測時間，氣象署預報旁的時間是快取產生時間。電視約每十分鐘檢查一次，有缺漏時可能更頻繁。[Open-Meteo](https://open-meteo.com/) 補充日出日落、缺少的日期或降雨機率。快取讀取失敗或超過 12 小時，改用 Open-Meteo 固定座標預報。可在桌面外觀關閉。未使用 GPS。
 - 天氣資料經整理，來源授權見[政府資料開放授權條款](https://data.gov.tw/license)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 - 行情採用 Yahoo 財經的指數與期貨 JSON 端點、Coinbase 的 ticker、[candles](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles) 和 [stats](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-stats) API。台指期近一使用 WTX& 全盤，移除網頁 HTML 解析。第三方端點可能調整。
 - 台股加權、台指期近一與費半以來源前收計算漲跌點數和百分比。比特幣依選取的基準計算美元漲跌。紅漲綠跌，無比較基準時只顯示現價。
