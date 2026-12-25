@@ -1,20 +1,35 @@
-# YuTV 1.5.4 海岸夜車
+# YuTV 1.5.5 海岸夜車
 
-[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.4 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.4-source.zip) · [GNU GPL 第 3 版](LICENSE)
+[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.5 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.5-source.zip) · [GNU GPL 第 3 版](LICENSE)
 
-本版改用單排常用 App，在首頁右上角加入 Wi-Fi 與設定，並調整 AirPlay 啟動、畫質與網路恢復。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
+本版新增 Smart View 投影檢測和接收器管理，天氣以中央氣象署大城鄉預報為主，行情全面使用 JSON API。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
 
-## 從 1.5.3 更新
+## 從 1.5.4 更新
 
 開啟「設定 → 檢查並更新」，依照 Android 提示安裝。請使用正式版，不必先解除安裝。預覽版不接收正式更新。
 
-**預設免配對碼，同一區域網路的裝置可能直接投影。請只在信任的網路使用。** 在「設定 → 客廳服務 → 手機投影 → 要求配對碼」可重新開啟配對碼，也可以關閉自動待命。
+## 手機投影
+
+從「設定 → 客廳服務 → 手機投影」進入，或從「設定 → 電視診斷」直接選「投影檢測」。
+
+- 投影檢測約需 8 秒，顯示 Google Cast 接收器、啟用狀態與本機廣播。偵測到區域網路上其他接收器時會分開計數。部分裝置收不到自己的廣播。
+- Wi-Fi Direct 及系統無線顯示設定權限各自列出。疑似 Miracast 項目來自本機可見的套件或元件，請實測是否支援接收。只有公開且可用的啟動入口才會提供「開啟程式」。
+- 在「管理接收器」進入應用程式資訊或指定接收 App。Galaxy S22 若有 Smart View 實驗室的 Google Cast 選項，開啟後連同一個 Wi-Fi 搜尋機上盒名稱。系統接收器名稱可能與 YuTV 投影不同。本版沒有新增 Miracast 接收引擎。
+- 檢測在機上盒本機執行，不上傳已安裝程式或區網裝置清單。
+
+**AirPlay 預設免配對碼，同一區域網路的裝置可能直接投影。請只在信任的網路使用。** 在「設定 → 客廳服務 → 手機投影 → AirPlay → 要求配對碼」可重新開啟配對碼，也可以關閉自動待命。
 
 - YuTV 首頁開啟時自動待命，不再佔用首頁版面。iPhone 與電視接上同一區域網路，選取控制中心的「螢幕鏡像輸出 → YuTV 投影」。按遙控器返回鍵結束。離開 YuTV 會停止接收。部分訂閱影片可能無法鏡像。
-- 「設定 → 客廳服務 → 手機投影 → 鏡像畫質」可選自動、720p 穩定或 540p 軟體相容。自動模式在 Android 10 以上且電視回報支援 H.264 硬體解碼時，優先請求 1080p 30 fps。實際輸出依手機與電視而定。高畫質鏡像失敗時，下次連線改請求 720p，重選自動可再嘗試。
+- 「設定 → 客廳服務 → 手機投影 → AirPlay → 鏡像畫質」可選自動、720p 穩定或 540p 軟體相容。自動模式在 Android 10 以上且電視回報支援 H.264 硬體解碼時，優先請求 1080p 30 fps。實際輸出依手機與電視而定。高畫質鏡像失敗時，下次連線改請求 720p，重選自動可再嘗試。
 - 開始鏡像時提前準備解碼器。短暫找不到網路時保留已就緒的接收器 2 秒，服務啟動失敗後分段重試。若連線已中斷，請從手機重新選取 YuTV 投影。
 - 在「設定 → 電視診斷 → 投影診斷」查看接收、關鍵幀、解碼與顯示計數。若系統提供資料，另顯示解碼輸出尺寸及電視收到連線至第一幀的時間，不含手機搜尋裝置的時間。
-- 首頁七日預報從明天起算。從常用 App 按一次上鍵，左右選日期，按 OK 查看詳情。可在「設定 → 桌面外觀與偏好 → 天氣」關閉。天氣查詢使用彰化縣大城鄉固定座標向 [Open-Meteo](https://open-meteo.com/) 取得，不使用 GPS。
+
+## 大城鄉天氣與市場行情
+
+- 優先使用[中央氣象署開放資料](https://opendata.cwa.gov.tw/dist/opendata-swagger.html) F-D0047-017 和 F-D0047-019，限定彰化縣大城鄉。顯示對應時段的預報，當日資料以預報時段開始日彙整。七日預報從明天起算，按上鍵、左右選日期，再按 OK 查看詳情和來源。
+- [每小時排程](.github/workflows/dacheng.yml)以 GitHub Actions Secret 取得預報，只公開[大城鄉資料](https://raw.githubusercontent.com/Yu817/YuTV/weather/dacheng.json)。首頁標示的氣象署時間是快取產生時間。電視約每半小時更新。[Open-Meteo](https://open-meteo.com/) 補充日出日落、缺少的日期或降雨機率。快取讀取失敗或超過 12 小時，改用 Open-Meteo 固定座標預報。可在桌面外觀與偏好關閉。未使用 GPS。
+- 天氣資料經整理，來源授權見[政府資料開放授權條款](https://data.gov.tw/license)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- 行情採用 Yahoo 財經的指數與期貨 JSON 端點、Coinbase 的 ticker 和 stats API。台指期近一使用 WTX& 全盤，移除網頁 HTML 解析。第三方端點可能調整。
 - 台股加權、台指期近一與費半以來源前收計算漲跌點數和百分比。比特幣以近 24 小時計算美元漲跌。紅漲綠跌，無比較基準時只顯示現價。
 - 在「設定 → 客廳服務」開啟影音平台、手機投影、行情看板及 APK 下載中心。串流需相容 App 與帳號，可另行指定外部接收器。
 - 行情取自 Yahoo 財經與 Coinbase，桌面顯示時每分鐘嘗試更新，顯示資料來源的台灣時間。休市或延遲時可能顯示舊價，僅供參考。可從行情看板關閉。

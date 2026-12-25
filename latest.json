@@ -1,1 +1,1 @@
-{"versionCode": 16, "versionName": "1.5.4", "notes": "首頁右上角新增 Wi-Fi 和設定。常用 App 改為單排，左右捲動，按下鍵瀏覽所有 App，長按 OK 加入常用。AirPlay 提前準備解碼器，短暫斷網時保留接收器，支援的電視優先請求 1080p。若不穩，可在「手機投影 → 鏡像畫質」選 720p。配對碼預設關閉，請只在信任的網路使用。"}
+{"versionCode": 17, "versionName": "1.5.5", "notes": "「設定 → 客廳服務 → 手機投影」新增 Google Cast 本機廣播、Miracast 與 Wi-Fi Direct 檢測、接收器管理和 S22 操作說明。Smart View 仍需機上盒有相容接收器。天氣優先使用中央氣象署彰化縣大城鄉預報，Open-Meteo 補充與備援。四項行情都改用 JSON API，台指期保留日夜盤與漲跌。"}
