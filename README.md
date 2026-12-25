@@ -1,6 +1,6 @@
-# YuTV 1.2.2
+# YuTV 1.2.3
 
-優先查詢 GitHub 最新提交，從同一提交取得版本與安裝檔。顯示本機與雲端版本。包含天氣、收藏排序與動態背景。
+測試從 1.2.2 升級至 1.2.3，功能維持不變。
 
 [下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk)
 

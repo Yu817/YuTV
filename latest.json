@@ -1,1 +1,1 @@
-{"versionCode":5,"versionName":"1.2.2","notes":"優先查詢 GitHub 最新提交，從同一提交取得版本與安裝檔。顯示本機與雲端版本。包含天氣、收藏排序與動態背景。"}
+{"versionCode": 6, "versionName": "1.2.3", "notes": "測試從 1.2.2 升級至 1.2.3，功能維持不變。"}
