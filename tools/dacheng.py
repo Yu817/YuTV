@@ -9,6 +9,8 @@ import urllib.request as http
 
 TZ = timezone(timedelta(hours=8))
 SHORT, WEEK = "F-D0047-017", "F-D0047-019"
+OBS = "O-A0001-001"
+STATIONS = {"C0G740": "大城", "C0G970": "三豐"}
 BACKUP = ("https://api.open-meteo.com/v1/forecast?latitude=23.8573&longitude=120.3211"
           "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,"
           "sunrise,sunset&timezone=Asia%2FTaipei&forecast_days=9")
@@ -21,7 +23,8 @@ class NoRedirect(http.HTTPRedirectHandler):
 
 def download(dataset):
     if dataset:
-        url = "https://opendata.cwa.gov.tw/api/v1/rest/datastore/" + dataset + "?LocationName=%E5%A4%A7%E5%9F%8E%E9%84%89"
+        query = "?StationId=" + "%2C".join(STATIONS) if dataset == OBS else "?LocationName=%E5%A4%A7%E5%9F%8E%E9%84%89"
+        url = "https://opendata.cwa.gov.tw/api/v1/rest/datastore/" + dataset + query
         headers = {"Authorization": os.environ["CWA_TOKEN"].strip()}
     else:
         url, headers = BACKUP, {}
@@ -66,6 +69,38 @@ def number(value, low, high):
         return None
     n = float(value)
     return n if low <= n <= high else None
+
+
+def observations(data, now):
+    """Keep CWA wind and peak gust in m/s. Never mix stations or forecast bounds."""
+    result = {}
+    for s in data["records"]["Station"]:
+        try:
+            key, geo = s["StationId"], s["GeoInfo"]
+            if (STATIONS[key] != s["StationName"] or geo["CountyName"] != "彰化縣"
+                    or geo["TownName"] != "大城鄉" or str(geo["TownCode"]) != "10007240"):
+                continue
+            t = datetime.fromisoformat(s["ObsTime"]["DateTime"])
+            if not -300 <= (now - t).total_seconds() <= 7200:
+                continue
+            row = {"time": int(t.timestamp())}
+            e = s["WeatherElement"]
+            for field, name, lo, hi in [("WindSpeed", "wind", 0, 120), ("AirTemperature", "temp", -40, 60),
+                                        ("RelativeHumidity", "hum", 0, 100), ("WindDirection", "direction", 0, 360)]:
+                value = number(e.get(field), lo, hi)
+                if value is not None:
+                    row[name] = value
+            gust = number((e.get("GustInfo") or {}).get("PeakGustSpeed"), 0, 150)
+            if gust is not None:
+                row["gust"] = gust
+            desc = str(e.get("Weather", ""))
+            if any(c in desc for c in "晴雲陰雨霧雷雪"):
+                row["code"] = icon(desc)
+            if ("temp" in row or "wind" in row) and row["time"] > result.get(key, {}).get("time", 0):
+                result[key] = row
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+    return result
 
 
 def build(short, week, backup, now):
@@ -126,6 +161,11 @@ if __name__ == "__main__":
     except RuntimeError:
         extra = None
     result = build(first, second, extra, datetime.now(TZ))
+    try:
+        result["stations"] = observations(download(OBS), datetime.now(TZ))
+    except (RuntimeError, KeyError, TypeError, ValueError):
+        result["stations"] = {}
+    print("Local weather stations:", len(result["stations"]))
     contents = json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     if os.environ["CWA_TOKEN"].strip() in contents or len(contents.encode()) > 60000:
         raise ValueError("Invalid public forecast")
