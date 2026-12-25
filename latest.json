@@ -1,1 +1,1 @@
-{"versionCode": 12, "versionName": "1.5.0", "notes": "新增首頁影音捷徑與行情漲跌數字。AirPlay 測試功能預設在 YuTV 首頁待命，請只在信任的區域網路使用，可從投影選單關閉。iPhone 選「螢幕鏡像輸出」→「YuTV 投影」並輸入配對碼。Smart View 仍需相容的 Miracast 接收器。"}
+{"versionCode": 13, "versionName": "1.5.1", "notes": "修正 AirPlay 引擎啟動時缺少回呼的問題。首頁與影音選單只顯示已安裝且可啟動的支援平台。若仍無法投影，可在「設定 → 客廳服務 → 手機投影 → 投影診斷」查看啟動狀態。"}

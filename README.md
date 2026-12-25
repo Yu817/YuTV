@@ -1,16 +1,17 @@
-# YuTV 1.5.0 海岸夜車
+# YuTV 1.5.1 海岸夜車
 
-[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.0 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.0-source.zip) · [GNU GPL 第 3 版](LICENSE)
+[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.1 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.1-source.zip) · [GNU GPL 第 3 版](LICENSE)
 
-此版本加入首頁影音捷徑、行情漲跌數字與前景 AirPlay 相容接收器。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
+此版本補齊 AirPlay 初始化回呼，新增投影診斷，並隱藏尚未安裝的影音平台。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
 
-## 從 1.4.1 更新
+## 從 1.5.0 更新
 
 開啟「設定 → 檢查並更新」，依照 Android 提示安裝。請使用正式版，不必先解除安裝。預覽版不接收正式更新。
 
-- 從應用卡片連按兩次上鍵，左右選擇 Netflix、Disney+、Apple TV、紅果短劇或 YouTube。需要相容的 App，部分服務另需訂閱。未安裝會提示查看商店。
+- 從應用卡片連按兩次上鍵，左右選取已安裝且有啟動入口的影音平台或投影。Netflix、Disney+、Apple TV、紅果短劇和 YouTube 仍由各自的 App 播放。未安裝的平台不會顯示。
 - 在信任的區域網路使用投影。YuTV 首頁預設啟用 AirPlay 待命，可在影音列右側關閉。離開 YuTV 即停止接收。
 - 讓 iPhone 與電視連到同一區域網路。等首頁出現「AirPlay 待命中」，開啟控制中心的「螢幕鏡像輸出」，選「YuTV 投影」並輸入電視配對碼。遙控器返回鍵可結束鏡像。此為相容性測試功能，部分裝置、網路和受保護影片可能無法使用。Smart View 仍需電視支援 Miracast 接收。
+- 若搜尋不到，選「設定 → 客廳服務 → 手機投影 → 投影診斷」。查看接收名稱、連接埠、AirPlay 與 RAOP 登記狀態，或記下失敗代碼。「待命中」僅代表本機已登記，請在 iPhone 實測搜尋與鏡像。
 - 台股加權、台指期近一與費半以來源前收計算漲跌點數和百分比。比特幣以近 24 小時計算美元漲跌。紅漲綠跌，無比較基準時只顯示現價。
 
 - 從「全部應用」長按 OK 加入常用。原有收藏與排序會沿用。
@@ -54,4 +55,4 @@
 
 支援星夜與自動換景、星光動畫、半透明卡片、收藏排序、最近使用、預設頁面、台灣天氣與更新開關。長按 OK 管理 App。
 
-天氣預設關閉，選城市後會傳送該城市的參考座標至 [Open-Meteo](https://open-meteo.com/)，約每半小時更新。最近使用只記錄透過 YuTV 開啟的應用，保存在裝置上，可在設定清除。
+開啟天氣後會傳送該城市的參考座標至 [Open-Meteo](https://open-meteo.com/)，約每半小時更新。最近使用只記錄透過 YuTV 開啟的應用，保存在裝置上，可在設定清除。
