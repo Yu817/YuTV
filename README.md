@@ -1,15 +1,17 @@
-# YuTV 1.5.1 海岸夜車
+# YuTV 1.5.2 海岸夜車
 
-[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.1 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.1-source.zip) · [GNU GPL 第 3 版](LICENSE)
+[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.2 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.2-source.zip) · [GNU GPL 第 3 版](LICENSE)
 
-此版本補齊 AirPlay 初始化回呼，新增投影診斷，並隱藏尚未安裝的影音平台。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
+本版將首頁影音列改為七日預報，加入電視診斷，並更新 AirPlay 鏡像的解碼和顯示方式。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
 
-## 從 1.5.0 更新
+## 從 1.5.1 更新
 
 開啟「設定 → 檢查並更新」，依照 Android 提示安裝。請使用正式版，不必先解除安裝。預覽版不接收正式更新。
 
-- 從應用卡片連按兩次上鍵，左右選取已安裝且有啟動入口的影音平台或投影。Netflix、Disney+、Apple TV、紅果短劇和 YouTube 仍由各自的 App 播放。未安裝的平台不會顯示。
-- 在信任的區域網路使用投影。YuTV 首頁預設啟用 AirPlay 待命，可在影音列右側關閉。離開 YuTV 即停止接收。
+- 首頁顯示當下天氣、體感、濕度、風速、今日高低溫與降雨機率。從應用卡片連按兩次上鍵，左右選明天起的七天，按 OK 查看日期、降雨、日出日落，或選右側的手機投影。原有常用應用不受影響。預設地區為彰化縣大城鄉，升級保留已選的地區及關閉偏好。
+- 在「設定 → 電視診斷」檢查本機 AirPlay 及 RAOP 廣播、網路和影音解碼能力。網路檢測會連至 GitHub 和 Open-Meteo，顯示 HTTPS 請求耗時。電視端看到廣播並不保證手機收得到。
+- 本版保留啟動時的 H.264 參數與首個關鍵幀，等待畫面輸出並在逾時時嘗試軟體解碼。若仍黑屏，按返回，在「手機投影 → 相容解碼」切換為 540p 軟體解碼並重新連線。是否支援依機型而定。「投影診斷」可查詢最近一次接收、解碼及顯示幀數。
+- 在信任的區域網路使用投影。YuTV 首頁預設啟用 AirPlay 待命，可在預報列右側關閉。離開 YuTV 即停止接收。
 - 讓 iPhone 與電視連到同一區域網路。等首頁出現「AirPlay 待命中」，開啟控制中心的「螢幕鏡像輸出」，選「YuTV 投影」並輸入電視配對碼。遙控器返回鍵可結束鏡像。此為相容性測試功能，部分裝置、網路和受保護影片可能無法使用。Smart View 仍需電視支援 Miracast 接收。
 - 若搜尋不到，選「設定 → 客廳服務 → 手機投影 → 投影診斷」。查看接收名稱、連接埠、AirPlay 與 RAOP 登記狀態，或記下失敗代碼。「待命中」僅代表本機已登記，請在 iPhone 實測搜尋與鏡像。
 - 台股加權、台指期近一與費半以來源前收計算漲跌點數和百分比。比特幣以近 24 小時計算美元漲跌。紅漲綠跌，無比較基準時只顯示現價。
