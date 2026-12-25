@@ -1,6 +1,6 @@
-# YuTV 1.2.1
+# YuTV 1.2.2
 
-檢查更新與下載時重新查詢，降低舊快取影響。顯示本機與雲端版本。包含 1.2 的天氣、收藏排序與動態背景。
+優先查詢 GitHub 最新提交，從同一提交取得版本與安裝檔。顯示本機與雲端版本。包含天氣、收藏排序與動態背景。
 
 [下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk)
 
