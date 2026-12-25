@@ -1,12 +1,26 @@
-# YuTV 1.5.5 海岸夜車
+# YuTV 1.5.6 海岸夜車
 
-[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.5 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.5-source.zip) · [GNU GPL 第 3 版](LICENSE)
+[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.6 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.6-source.zip) · [GNU GPL 第 3 版](LICENSE)
 
-本版新增 Smart View 投影檢測和接收器管理，天氣以中央氣象署大城鄉預報為主，行情全面使用 JSON API。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
+本版重新設計設定主畫面，BTC 漲跌預設從台灣午夜起算，可保留個人選擇。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
 
-## 從 1.5.4 更新
+## 從 1.5.5 更新
 
 開啟「設定 → 檢查並更新」，依照 Android 提示安裝。請使用正式版，不必先解除安裝。預覽版不接收正式更新。
+
+## 設定與 BTC 漲跌基準
+
+按遙控器選單鍵或從桌面右上角開啟設定。左側用上下鍵選分類，按右鍵或 OK 進入右側。按左鍵或返回可回上一層。在分類列按返回可關閉設定。
+
+在「設定 → 客廳服務 → 行情看板 → BTC 漲跌基準」選擇模式，按 OK 儲存。首頁的 BTC 報價會顯示目前的基準。BTC / USD 以 Coinbase 的美元報價計算，與其他交易所或 USDT 交易對可能有差異。
+
+| 模式 | 比較基準 |
+| --- | --- |
+| 台灣日 K（預設） | 台灣時間當天 00:00 起的第一筆成交價 |
+| UTC 日 K | UTC 當天 00:00，即台灣時間 08:00 的開盤價 |
+| 滾動 24 小時 | Coinbase 提供的近 24 小時統計開盤價 |
+
+跨日後會重新取得基準，若新時段資料尚未提供，會顯示「等待基準」。滾動模式會在取得行情時重新查詢。顯示的時間為台灣時間。
 
 ## 手機投影
 
@@ -27,10 +41,10 @@
 ## 大城鄉天氣與市場行情
 
 - 優先使用[中央氣象署開放資料](https://opendata.cwa.gov.tw/dist/opendata-swagger.html) F-D0047-017 和 F-D0047-019，限定彰化縣大城鄉。顯示對應時段的預報，當日資料以預報時段開始日彙整。七日預報從明天起算，按上鍵、左右選日期，再按 OK 查看詳情和來源。
-- [每小時排程](.github/workflows/dacheng.yml)以 GitHub Actions Secret 取得預報，只公開[大城鄉資料](https://raw.githubusercontent.com/Yu817/YuTV/weather/dacheng.json)。首頁標示的氣象署時間是快取產生時間。電視約每半小時更新。[Open-Meteo](https://open-meteo.com/) 補充日出日落、缺少的日期或降雨機率。快取讀取失敗或超過 12 小時，改用 Open-Meteo 固定座標預報。可在桌面外觀與偏好關閉。未使用 GPS。
+- [每小時排程](.github/workflows/dacheng.yml)以 GitHub Actions Secret 取得預報，只公開[大城鄉資料](https://raw.githubusercontent.com/Yu817/YuTV/weather/dacheng.json)。首頁標示的氣象署時間是快取產生時間。電視約每半小時更新。[Open-Meteo](https://open-meteo.com/) 補充日出日落、缺少的日期或降雨機率。快取讀取失敗或超過 12 小時，改用 Open-Meteo 固定座標預報。可在桌面外觀關閉。未使用 GPS。
 - 天氣資料經整理，來源授權見[政府資料開放授權條款](https://data.gov.tw/license)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-- 行情採用 Yahoo 財經的指數與期貨 JSON 端點、Coinbase 的 ticker 和 stats API。台指期近一使用 WTX& 全盤，移除網頁 HTML 解析。第三方端點可能調整。
-- 台股加權、台指期近一與費半以來源前收計算漲跌點數和百分比。比特幣以近 24 小時計算美元漲跌。紅漲綠跌，無比較基準時只顯示現價。
+- 行情採用 Yahoo 財經的指數與期貨 JSON 端點、Coinbase 的 ticker、[candles](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles) 和 [stats](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-stats) API。台指期近一使用 WTX& 全盤，移除網頁 HTML 解析。第三方端點可能調整。
+- 台股加權、台指期近一與費半以來源前收計算漲跌點數和百分比。比特幣依選取的基準計算美元漲跌。紅漲綠跌，無比較基準時只顯示現價。
 - 在「設定 → 客廳服務」開啟影音平台、手機投影、行情看板及 APK 下載中心。串流需相容 App 與帳號，可另行指定外部接收器。
 - 行情取自 Yahoo 財經與 Coinbase，桌面顯示時每分鐘嘗試更新，顯示資料來源的台灣時間。休市或延遲時可能顯示舊價，僅供參考。可從行情看板關閉。
 - 下載中心從上游下載指定版本，核對 SHA-256 和套件名稱後交由 Android 確認安裝。
@@ -41,7 +55,7 @@
 - 按下鍵進入應用程式清單，每頁 15 個。長按 OK 加入或移除常用，按返回或在第一排按上鍵回到首頁。
 - 開啟天氣時按兩次上鍵到右上角，關閉天氣時按一次即可。左右切換網路與設定，按 OK 開啟。
 - 遙控器選單鍵可直接開啟設定。後續更新請用「設定 → 檢查並更新」。
-- 已選過背景的裝置會保留舊景色。想換新背景，選「設定 → 桌面外觀與偏好 → 背景 → 海岸夜車」。
+- 已選過背景的裝置會保留舊景色。想換新背景，選「設定 → 桌面外觀 → 桌面背景 → 海岸夜車」。
 
 ## 1.3.2 首頁相容模式與診斷
 
@@ -54,7 +68,7 @@
 
 ## 首頁管理
 
-在 YuTV 開啟「設定 → 首頁管理」，查看目前的預設首頁。選「設為預設首頁」後，在系統畫面選擇 YuTV 並確認。若未出現選擇視窗，可改用「其他系統設定入口 → 系統首頁設定」。部分電視或機上盒會限制變更首頁。
+在 YuTV 開啟「設定 → 首頁管理 → 預設首頁」，查看目前的預設首頁。選「設為預設首頁」後，在系統畫面選擇 YuTV 並確認。若未出現選擇視窗，可改用「其他系統設定入口 → 系統首頁設定」。部分電視或機上盒會限制變更首頁。
 
 - 測試方式：開啟其他 App，按遙控器 Home 鍵，確認是否回到 YuTV。重新開機後再確認一次。
 - 暫時使用原廠桌面：選「開啟原廠首頁一次」，保留 YuTV 為預設首頁。

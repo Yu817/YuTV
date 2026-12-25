@@ -1,1 +1,1 @@
-{"versionCode": 17, "versionName": "1.5.5", "notes": "「設定 → 客廳服務 → 手機投影」新增 Google Cast 本機廣播、Miracast 與 Wi-Fi Direct 檢測、接收器管理和 S22 操作說明。Smart View 仍需機上盒有相容接收器。天氣優先使用中央氣象署彰化縣大城鄉預報，Open-Meteo 補充與備援。四項行情都改用 JSON API，台指期保留日夜盤與漲跌。"}
+{"versionCode": 18, "versionName": "1.5.6", "notes": "BTC 預設改為台灣日 K，每天凌晨 00:00 起算。可在「設定 → 客廳服務 → 行情看板 → BTC 漲跌基準」切換台灣日 K、UTC 日 K 或滾動 24 小時。新版設定採雙欄，左側選分類，右鍵或 OK 進入，按左鍵或返回鍵退到上一層。"}
