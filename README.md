@@ -1,14 +1,21 @@
-# YuTV 1.4.1 海岸夜車
+# YuTV 1.5.0 海岸夜車
 
-[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk)
+[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.5.0 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.5.0-source.zip) · [GNU GPL 第 3 版](LICENSE)
 
-## 更新到 1.4.1
+此版本加入首頁影音捷徑、行情漲跌數字與前景 AirPlay 相容接收器。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
 
-在 YuTV 1.4.0 開啟「設定 → 檢查並更新」，依照系統提示安裝，無須解除安裝。請使用正式版檢查更新，獨立預覽版不會接收更新。
+## 從 1.4.1 更新
+
+開啟「設定 → 檢查並更新」，依照 Android 提示安裝。請使用正式版，不必先解除安裝。預覽版不接收正式更新。
+
+- 從應用卡片連按兩次上鍵，左右選擇 Netflix、Disney+、Apple TV、紅果短劇或 YouTube。需要相容的 App，部分服務另需訂閱。未安裝會提示查看商店。
+- 在信任的區域網路使用投影。YuTV 首頁預設啟用 AirPlay 待命，可在影音列右側關閉。離開 YuTV 即停止接收。
+- 讓 iPhone 與電視連到同一區域網路。等首頁出現「AirPlay 待命中」，開啟控制中心的「螢幕鏡像輸出」，選「YuTV 投影」並輸入電視配對碼。遙控器返回鍵可結束鏡像。此為相容性測試功能，部分裝置、網路和受保護影片可能無法使用。Smart View 仍需電視支援 Miracast 接收。
+- 台股加權、台指期近一與費半以來源前收計算漲跌點數和百分比。比特幣以近 24 小時計算美元漲跌。紅漲綠跌，無比較基準時只顯示現價。
 
 - 從「全部應用」長按 OK 加入常用。原有收藏與排序會沿用。
 - 在「設定 → 桌面外觀與偏好 → 天氣」選擇地區或關閉。啟用時以地區參考座標查詢 [Open-Meteo](https://open-meteo.com/)，不需 GPS。升級時保留原有地區偏好。
-- 在「設定 → 客廳服務」開啟影音平台、手機投影、行情看板及 APK 下載中心。串流需相容 App 與帳號，投影需另有相容的 Miracast 或 AirPlay 接收端。
+- 在「設定 → 客廳服務」開啟影音平台、手機投影、行情看板及 APK 下載中心。串流需相容 App 與帳號，可另行指定外部接收器。
 - 行情取自 Yahoo 財經與 Coinbase，桌面顯示時每分鐘嘗試更新，顯示資料來源的台灣時間。休市或延遲時可能顯示舊價，僅供參考。可從行情看板關閉。
 - 下載中心從上游下載指定版本，核對 SHA-256 和套件名稱後交由 Android 確認安裝。
 
