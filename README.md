@@ -1,14 +1,14 @@
-# YuTV 1.6.0 海岸夜車
+# YuTV 1.6.1 海岸夜車
 
-[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.6.0 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.6.0-source.zip) · [GNU GPL 第 3 版](LICENSE)
+[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.6.1 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.6.1-source.zip) · [GNU GPL 第 3 版](LICENSE)
 
-本版新增兩大升級：
-1. **動態環境演出**：依日出日落自動渲染暮光色溫、下雨斜雨絲、起霧薄霧、強風氣流線條、離線天文演算法計算的**台灣農曆日期與真實月相**，以及首頁常用 App 卡片的**橫幅主色環境微光**。
-2. **資訊視覺化浮層**：首頁市場行情區支援遙控器焦點進入並開啟**行情詳情浮層與當日走勢圖**（台股／費半 5m、BTC 15m 走勢與基準虛線）；天氣詳情浮層新增**「七日預報 / 24 小時曲線」**分頁（上下鍵切換，含溫度、體感虛線、濕度與日夜圖示）。
+本版兩項實用更新：
+1. **天氣統一改用 Open-Meteo 單一端點**：約每 15 分鐘更新，一次取得完整溫度、體感溫度、濕度、風速、最大陣風、風向、24 小時逐時曲線、七日預報與日出日落，不再因測站快取過期或缺項而來回補資料。
+2. **補上台指期近一 `WTX&` 分線走勢圖**：改接 Yahoo 台灣 `ApacLibraCharts` 1 分線 JSON（開啟浮層時按需抓取、降採樣 180 點），四項行情全部支援走勢圖。
 
 Android 系統授權與安裝確認仍由系統顯示。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
 
-## 從 1.5.9 更新
+## 從 1.6.0 更新
 
 開啟「設定 → 檢查並更新」，依照 Android 提示安裝。請使用正式版，不必先解除安裝。預覽版不接收正式更新。
 
