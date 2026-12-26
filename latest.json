@@ -1,1 +1,1 @@
-{"versionCode": 23, "versionName": "1.6.1", "notes": "天氣改為統一使用 Open-Meteo 單一端點（即時溫度、體感、濕度、風速、陣風、24 小時逐時與七日預報）；補上台指期近一 WTX& 的 Yahoo 台灣 1 分線走勢圖。"}
+{"versionCode": 24, "versionName": "1.6.2", "notes": "全面換上四款精繪動態桌布（海線夜車、極光海面、雨夜天燈、雲海日出），移除舊版背景選項，預設依台灣時間與 Open-Meteo 天氣自動切換並疊加即時 Canvas 光影動畫。"}

@@ -1,14 +1,14 @@
-# YuTV 1.6.1 海岸夜車
+# YuTV 1.6.2 海岸夜車
 
-[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.6.1 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.6.1-source.zip) · [GNU GPL 第 3 版](LICENSE)
+[下載 Android TV 安裝檔](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV.apk) · [下載 1.6.2 對應原始碼和建置腳本](https://raw.githubusercontent.com/Yu817/YuTV/main/YuTV-1.6.2-source.zip) · [GNU GPL 第 3 版](LICENSE)
 
-本版兩項實用更新：
-1. **天氣統一改用 Open-Meteo 單一端點**：約每 15 分鐘更新，一次取得完整溫度、體感溫度、濕度、風速、最大陣風、風向、24 小時逐時曲線、七日預報與日出日落，不再因測站快取過期或缺項而來回補資料。
-2. **補上台指期近一 `WTX&` 分線走勢圖**：改接 Yahoo 台灣 `ApacLibraCharts` 1 分線 JSON（開啟浮層時按需抓取、降採樣 180 點），四項行情全部支援走勢圖。
+本版全面升級桌面背景系統：
+- **移除舊版靜態背景選項**（晨曦、晚霞、星夜、隨時間切換），全面換上 **4 款精繪動態桌布**：**海線夜車**（車頭暖光光束、車廂呼吸光、灣區燈火、偶發流星）、**極光海面**（FBM 體積光幕呼吸與水面微光）、**雨夜天燈**（天燈緩升搖曳與暖光微雨）、**雲海日出**（金色朝陽呼吸與流動薄霧）。
+- **預設為「自動切換」**：依台灣時間與 Open-Meteo 天氣自動切換（下雨 → 雨夜天燈；05:00–09:59 → 雲海日出；10:00–19:29 → 海線夜車；19:30–22:59 → 雨夜天燈；23:00–04:59 → 極光海面），也可在「設定 → 桌面外觀 → 桌面背景」手動鎖定其中一款。
 
 Android 系統授權與安裝確認仍由系統顯示。原始碼壓縮檔內的 README.md 提供建置步驟，含 [Android AirPlay Server v0.0.36 原始碼與建置設定](https://github.com/jqssun/android-airplay-server/tree/a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea) 的取得方式。相依元件來源和原始授權詳見壓縮檔內 app/src/main/assets/NOTICE.md 和 licenses 目錄。
 
-## 從 1.6.0 更新
+## 從 1.6.1 更新
 
 開啟「設定 → 檢查並更新」，依照 Android 提示安裝。請使用正式版，不必先解除安裝。預覽版不接收正式更新。
 
